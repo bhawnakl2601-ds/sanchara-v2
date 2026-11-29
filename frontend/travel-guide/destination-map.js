@@ -478,24 +478,21 @@ if (showTripRouteButton) {
             fitSelectedRoutes: true,
 
                 lineOptions: {
-
     styles: [
-
         {
-            color: "#0f766e",
+            color: "#7F0508",
             opacity: 1,
             weight: 10
         },
-
         {
-            color: "#ffffff",
-            opacity: 0.9,
-            weight: 14
+            color: "#ECE0DF",
+            opacity: 1,
+            weight: 5
         }
-
     ]
-
 },
+
+    
             
             createMarker: function(index, waypoint, numberOfWaypoints) {
 
