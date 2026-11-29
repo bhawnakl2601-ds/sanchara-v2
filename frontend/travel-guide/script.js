@@ -1,35 +1,163 @@
-console.log("SANCHARA SCRIPT LOADED");
-// ================= CHAT FUNCTIONALITY =================
 
-// Get HTML elements
+console.log("SANCHARA SCRIPT LOADED");
+
+// =============================================
+// 1. CHAT ELEMENTS AND CONFIGURATION
+// =============================================
+
 const chatForm = document.getElementById("chat-form");
 const chatInput = document.getElementById("chat-input");
 const chatMessages = document.getElementById("chat-messages");
 
-// API URL
 const API_URL = "/api";
 
-// Retrieve existing conversation ID
-let conversationId = sessionStorage.getItem("sanchara_conversation_id");
+let conversationId = sessionStorage.getItem(
+    "sanchara_conversation_id"
+);
 
 
-// ================= DISPLAY MESSAGES =================
+// =============================================
+// 2. FORMAT GEMINI RESPONSES
+// =============================================
+
+function escapeHTML(text) {
+    return String(text).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+function formatBotMessage(message) {
+
+    const lines = escapeHTML(message).split("\n");
+
+    let html = "";
+    let paragraph = [];
+    let listType = null;
+
+    function closeList() {
+        if (listType) {
+            html += listType === "ol" ? "</ol>" : "</ul>";
+            listType = null;
+        }
+    }
+
+    function flushParagraph() {
+        if (paragraph.length) {
+            const content = paragraph.join(" ")
+                .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+                .replace(/\*(.*?)\*/g, "<em>$1</em>");
+
+            html += `<p>${content}</p>`;
+            paragraph = [];
+        }
+    }
+
+    for (const line of lines) {
+
+        const trimmed = line.trim();
+
+        if (!trimmed) {
+            flushParagraph();
+            closeList();
+            continue;
+        }
+
+        // Headings
+        const heading = trimmed.match(/^(#{1,3})\s+(.+)$/);
+
+        if (heading) {
+            flushParagraph();
+            closeList();
+
+            const level = heading[1].length;
+
+            const content = heading[2]
+                .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
+
+            html += `<h${level}>${content}</h${level}>`;
+            continue;
+        }
+
+        // Bullet points
+        const bullet = trimmed.match(/^[-*]\s+(.+)$/);
+
+        if (bullet) {
+            flushParagraph();
+
+            if (listType !== "ul") {
+                closeList();
+                html += "<ul>";
+                listType = "ul";
+            }
+
+            const content = bullet[1]
+                .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
+
+            html += `<li>${content}</li>`;
+            continue;
+        }
+
+        // Numbered lists
+        const numbered = trimmed.match(/^\d+[.)]\s+(.+)$/);
+
+        if (numbered) {
+            flushParagraph();
+
+            if (listType !== "ol") {
+                closeList();
+                html += "<ol>";
+                listType = "ol";
+            }
+
+            const content = numbered[1]
+                .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
+
+            html += `<li>${content}</li>`;
+            continue;
+        }
+
+        closeList();
+        paragraph.push(trimmed);
+    }
+
+    flushParagraph();
+    closeList();
+
+    return html;
+}
+
+
+// =============================================
+// 3. DISPLAY CHAT MESSAGES
+// =============================================
 
 function displayMessage(message, sender) {
+
+    if (!chatMessages) return;
 
     const messageElement = document.createElement("div");
 
     messageElement.classList.add("chat-message", sender);
-    messageElement.textContent = message;
+
+    if (sender === "bot-message") {
+        messageElement.innerHTML = formatBotMessage(message || "");
+    } else {
+        messageElement.textContent = message || "";
+    }
 
     chatMessages.appendChild(messageElement);
 
-    // Scroll to latest message
     chatMessages.scrollTop = chatMessages.scrollHeight;
 }
 
 
-// ================= ENSURE CONVERSATION EXISTS =================
+// =============================================
+// 4. ENSURE CONVERSATION EXISTS
+// =============================================
 
 async function ensureConversation() {
 
@@ -48,9 +176,6 @@ async function ensureConversation() {
     );
 
     const data = await response.json();
-    console.log("ADD TO TRIP RESPONSE:", data);
-console.log("CHAT CONTAINER:", chatMessages);
-console.log("DISPLAY FUNCTION:", typeof displayMessage);
 
     if (!response.ok) {
         throw new Error(
@@ -69,93 +194,94 @@ console.log("DISPLAY FUNCTION:", typeof displayMessage);
 }
 
 
-// ================= CHAT FORM SUBMISSION =================
+// =============================================
+// 5. CHAT FORM SUBMISSION
+// =============================================
 
-chatForm.addEventListener("submit", async function (event) {
+if (chatForm) {
 
-    event.preventDefault();
+    chatForm.addEventListener("submit", async function(event) {
 
-    const userMessage = chatInput.value.trim();
+        event.preventDefault();
 
-    if (!userMessage) {
-        return;
-    }
+        const userMessage = chatInput.value.trim();
 
-    displayMessage(userMessage, "user-message");
+        if (!userMessage) return;
 
-    chatInput.value = "";
+        displayMessage(userMessage, "user-message");
 
-    const loadingMessage = document.createElement("div");
+        chatInput.value = "";
 
-    loadingMessage.classList.add("chat-message", "bot-message");
-    loadingMessage.textContent = "SANCHARA is thinking...";
+        const loadingMessage = document.createElement("div");
 
-    chatMessages.appendChild(loadingMessage);
+        loadingMessage.classList.add("chat-message", "bot-message");
+        loadingMessage.textContent = "SANCHARA is thinking...";
 
-    chatMessages.scrollTop = chatMessages.scrollHeight;
+        chatMessages.appendChild(loadingMessage);
 
-    try {
+        chatMessages.scrollTop = chatMessages.scrollHeight;
 
-        const response = await fetch(`${API_URL}/chat`, {
+        try {
 
-            method: "POST",
+            await ensureConversation();
 
-            headers: {
-                "Content-Type": "application/json"
-            },
+            const response = await fetch(`${API_URL}/chat`, {
 
-            body: JSON.stringify({
+                method: "POST",
 
-                message: userMessage,
+                headers: {
+                    "Content-Type": "application/json"
+                },
 
-                conversation_id: conversationId
+                body: JSON.stringify({
+                    message: userMessage,
+                    conversation_id: conversationId
+                })
 
-            })
+            });
 
-        });
+            const data = await response.json();
 
-        const data = await response.json();
+            loadingMessage.remove();
 
-        loadingMessage.remove();
+            if (!response.ok) {
+                throw new Error(
+                    data.error || "Something went wrong"
+                );
+            }
 
-        if (!response.ok) {
-            throw new Error(
-                data.error || "Something went wrong"
+            if (data.conversation_id) {
+
+                conversationId = data.conversation_id;
+
+                sessionStorage.setItem(
+                    "sanchara_conversation_id",
+                    conversationId
+                );
+            }
+
+            displayMessage(data.reply, "bot-message");
+
+        } catch (error) {
+
+            loadingMessage.remove();
+
+            console.error("Chat error:", error);
+
+            displayMessage(
+                "I'm having trouble connecting right now. Please try again!",
+                "bot-message"
             );
         }
 
-        if (data.conversation_id) {
+    });
 
-            conversationId = data.conversation_id;
-
-            sessionStorage.setItem(
-                "sanchara_conversation_id",
-                conversationId
-            );
-
-        }
-
-        displayMessage(data.reply, "bot-message");
-
-    }
-
-    catch (error) {
-
-        loadingMessage.remove();
-
-        console.error("Chat error:", error);
-
-        displayMessage(
-            "I'm having trouble connecting right now. Please try again!",
-            "bot-message"
-        );
-
-    }
-
-});
+}
 
 
-// ================= NEW CONVERSATION =================
+// =============================================
+// 6. NEW CONVERSATION
+// =============================================
 
 async function startNewConversation() {
 
@@ -193,227 +319,167 @@ async function startNewConversation() {
             "bot-message"
         );
 
-        // Reset all Add to Trip buttons
         document.querySelectorAll(".add-to-trip").forEach(button => {
-
             button.classList.remove("is-added");
             button.textContent = "Add to Trip";
             button.disabled = false;
-
         });
 
-    }
-
-    catch (error) {
+    } catch (error) {
 
         console.error("New conversation error:", error);
 
         alert("Unable to start a new conversation. Please try again.");
-
     }
-
 }
 
 
-// Connect optional New Chat button
 const newChatButton = document.getElementById("new-chat-button");
 
 if (newChatButton) {
-
-    newChatButton.addEventListener(
-        "click",
-        startNewConversation
-    );
-
+    newChatButton.addEventListener("click", startNewConversation);
 }
 
 
-// ================= ADD TO TRIP FUNCTIONALITY =================
+// =============================================
+// 7. MY TRIP FUNCTIONALITY
+// =============================================
 
-// ================= MY TRIP FUNCTIONALITY =================
+let myTrip = JSON.parse(
+    localStorage.getItem("sanchara_my_trip") || "[]"
+);
 
-let myTrip = JSON.parse(localStorage.getItem("sanchara_my_trip")) || [];
+const tripDestinationsContainer =
+    document.getElementById("trip-destinations");
 
-const tripDestinationsContainer = document.getElementById("trip-destinations");
-const tripCountElement = document.getElementById("trip-count");
-const emptyTripMessage = document.getElementById("empty-trip-message");
+const tripCountElement =
+    document.getElementById("trip-count");
+
+const emptyTripMessage =
+    document.getElementById("empty-trip-message");
 
 
-// Save trip to local storage
 function saveMyTrip() {
 
     localStorage.setItem(
         "sanchara_my_trip",
         JSON.stringify(myTrip)
     );
-
 }
 
 
-// Render destinations in My Trip section
+// Render saved destinations
 function renderMyTrip() {
 
-    if (!tripDestinationsContainer) {
-        return;
-    }
+    if (!tripDestinationsContainer) return;
 
     tripDestinationsContainer.innerHTML = "";
 
-    tripCountElement.textContent = myTrip.length;
-
-    // Show empty message if no destinations
-    if (myTrip.length === 0) {
-
-        emptyTripMessage.style.display = "block";
-
-    } else {
-
-        emptyTripMessage.style.display = "none";
-
+    if (tripCountElement) {
+        tripCountElement.textContent = myTrip.length;
     }
 
+    if (emptyTripMessage) {
+        emptyTripMessage.style.display =
+            myTrip.length === 0 ? "block" : "none";
+    }
 
     myTrip.forEach(function(destination, index) {
 
-        const destinationCard = document.createElement("div");
+        const card = document.createElement("div");
+        card.classList.add("trip-destination-card");
 
-        destinationCard.classList.add("trip-destination-card");
+        const info = document.createElement("div");
+        info.classList.add("trip-destination-info");
 
-        destinationCard.innerHTML = `
+        const icon = document.createElement("div");
+        icon.classList.add("trip-destination-icon");
+        icon.textContent = destination.icon || "📍";
 
-            <div class="trip-destination-info">
+        const details = document.createElement("div");
 
-                <div class="trip-destination-icon">
-                    ${destination.icon || "📍"}
-                </div>
+        const heading = document.createElement("h3");
+        heading.textContent = destination.name;
 
-                <div>
+        const category = document.createElement("p");
+        category.textContent =
+            destination.category || "Bengaluru Destination";
 
-                    <h3>${destination.name}</h3>
+        details.append(heading, category);
+        info.append(icon, details);
 
-                    <p>${destination.category || "Bengaluru Destination"}</p>
+        const removeButton = document.createElement("button");
+        removeButton.classList.add("remove-trip-destination");
+        removeButton.textContent = "Remove";
 
-                </div>
+        removeButton.addEventListener("click", function() {
 
-            </div>
-
-            <button
-                class="remove-trip-destination"
-                data-index="${index}"
-            >
-                Remove
-            </button>
-
-        `;
-
-        tripDestinationsContainer.appendChild(destinationCard);
-
-    });
-
-
-    // Add remove button functionality
-    document.querySelectorAll(".remove-trip-destination").forEach(function(button) {
-
-        button.addEventListener("click", function() {
-
-            const index = Number(button.dataset.index);
-
-            const removedDestination = myTrip[index];
+            const removed = myTrip[index];
 
             myTrip.splice(index, 1);
 
             saveMyTrip();
-
             renderMyTrip();
 
+            document.querySelectorAll(".destination-card").forEach(card => {
 
-            // Reset corresponding Add to Trip button
-            document.querySelectorAll(".destination-card").forEach(function(card) {
+                const name = card.querySelector("h3")?.textContent.trim();
 
-                const cardName = card.querySelector("h3")?.textContent.trim();
+                if (name === removed.name) {
 
-                if (cardName === removedDestination.name) {
+                    const button = card.querySelector(".add-to-trip");
 
-                    const addButton = card.querySelector(".add-to-trip");
-
-                    if (addButton) {
-
-                        addButton.classList.remove("is-added");
-                        addButton.textContent = "Add to Trip";
-                        addButton.disabled = false;
-
+                    if (button) {
+                        button.classList.remove("is-added");
+                        button.textContent = "Add to Trip";
+                        button.disabled = false;
                     }
-
                 }
-
             });
 
         });
 
+        card.append(info, removeButton);
+        tripDestinationsContainer.appendChild(card);
+
     });
 
 }
 
 
-// Add destination to My Trip
+// Add destination to trip
 function addDestinationToMyTrip(name, description, category) {
 
-    // Prevent duplicates
-    const alreadyExists = myTrip.some(function(destination) {
+    const alreadyExists = myTrip.some(
+        destination => destination.name === name
+    );
 
-        return destination.name === name;
-
-    });
-
-    if (alreadyExists) {
-        return;
-    }
-
+    if (alreadyExists) return;
 
     let icon = "📍";
 
-    if (category === "food") {
-        icon = "🍽️";
-    }
-
-    else if (category === "cafe") {
-        icon = "☕";
-    }
-
-    else if (category === "shopping") {
-        icon = "🛍️";
-    }
-
-    else if (category === "nature") {
-        icon = "🌳";
-    }
-
-    else if (category === "heritage") {
-        icon = "🏛️";
-    }
-
+    if (category === "food") icon = "🍽️";
+    else if (category === "cafe") icon = "☕";
+    else if (category === "shopping") icon = "🛍️";
+    else if (category === "nature") icon = "🌳";
+    else if (category === "heritage") icon = "🏛️";
 
     myTrip.push({
-
-        name: name,
-
-        description: description,
-
-        category: category,
-
-        icon: icon
-
+        name,
+        description,
+        category,
+        icon
     });
 
-
     saveMyTrip();
-
     renderMyTrip();
-
 }
 
 
-// Clear entire trip
+// =============================================
+// 8. CLEAR TRIP
+// =============================================
+
 const clearTripButton = document.getElementById("clear-trip");
 
 if (clearTripButton) {
@@ -425,28 +491,19 @@ if (clearTripButton) {
             return;
         }
 
-        const confirmClear = confirm("Are you sure you want to clear your entire trip?");
-
-        if (!confirmClear) {
+        if (!confirm("Are you sure you want to clear your entire trip?")) {
             return;
         }
 
         myTrip = [];
 
         saveMyTrip();
-
         renderMyTrip();
 
-
-        // Reset all Add to Trip buttons
-        document.querySelectorAll(".add-to-trip").forEach(function(button) {
-
+        document.querySelectorAll(".add-to-trip").forEach(button => {
             button.classList.remove("is-added");
-
             button.textContent = "Add to Trip";
-
             button.disabled = false;
-
         });
 
     });
@@ -454,7 +511,10 @@ if (clearTripButton) {
 }
 
 
-// View trip on map
+// =============================================
+// 9. VIEW TRIP ON MAP
+// =============================================
+
 const viewTripMapButton = document.getElementById("view-trip-map");
 
 if (viewTripMapButton) {
@@ -464,15 +524,10 @@ if (viewTripMapButton) {
         const mapSection = document.querySelector(".map-section");
 
         if (mapSection) {
-
             mapSection.scrollIntoView({
-
                 behavior: "smooth",
-
                 block: "center"
-
             });
-
         }
 
     });
@@ -480,45 +535,35 @@ if (viewTripMapButton) {
 }
 
 
-// Load saved trip when page opens
+// =============================================
+// 10. ADD TO TRIP BUTTONS
+// =============================================
+
 renderMyTrip();
 
-document.querySelectorAll(".add-to-trip").forEach(function (button) {
+document.querySelectorAll(".add-to-trip").forEach(button => {
 
-    button.addEventListener("click", async function () {
+    button.addEventListener("click", async function() {
 
-        // Find the destination card
         const destinationCard = button.closest(".destination-card");
 
-        if (!destinationCard) {
-            console.error("Destination card not found!");
-            return;
-        }
+        if (!destinationCard) return;
 
-        // Get destination details from HTML
         const destinationName = destinationCard
-            .querySelector("h3")
-            ?.textContent.trim();
+            .querySelector("h3")?.textContent.trim();
 
         const destinationDescription = destinationCard
-            .querySelector("p")
-            ?.textContent.trim();
+            .querySelector("p")?.textContent.trim();
 
-        if (!destinationName) {
-            console.error("Destination name not found!");
-            return;
-        }
+        if (!destinationName) return;
 
-        // Prevent repeated clicks while processing
         button.disabled = true;
         button.textContent = "Adding...";
 
         try {
 
-            // Make sure we have a conversation ID
             await ensureConversation();
 
-            // Send destination to Flask backend
             const response = await fetch(
                 `${API_URL}/add-to-trip`,
                 {
@@ -529,13 +574,9 @@ document.querySelectorAll(".add-to-trip").forEach(function (button) {
                     },
 
                     body: JSON.stringify({
-
                         destination: destinationName,
-
                         description: destinationDescription,
-
                         conversation_id: conversationId
-
                     })
                 }
             );
@@ -548,37 +589,30 @@ document.querySelectorAll(".add-to-trip").forEach(function (button) {
                 );
             }
 
-            // Mark button as added only after success
             button.classList.add("is-added");
             button.textContent = "Added ✓";
-            // Add destination to My Trip section
-const categoryElement = destinationCard.querySelector(".destination-category");
 
-const destinationCategory = categoryElement
-    ? categoryElement.textContent.trim().toLowerCase()
-    : "destination";
+            const categoryElement =
+                destinationCard.querySelector(".destination-category");
 
-addDestinationToMyTrip(
-    destinationName,
-    destinationDescription,
-    destinationCategory
-);
+            const destinationCategory = categoryElement
+                ? categoryElement.textContent.trim().toLowerCase()
+                : "destination";
 
-            // Show the selected destination in chat
+            addDestinationToMyTrip(
+                destinationName,
+                destinationDescription,
+                destinationCategory
+            );
+
             displayMessage(
                 `Add ${destinationName} to my trip`,
                 "user-message"
             );
 
-            // Display SANCHARA's updated itinerary
-            displayMessage(
-                data.reply,
-                "bot-message"
-            );
+            displayMessage(data.reply, "bot-message");
 
-        }
-
-        catch (error) {
+        } catch (error) {
 
             console.error("Add to Trip error:", error);
 
