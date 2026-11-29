@@ -42,37 +42,39 @@ document.addEventListener('DOMContentLoaded', () => {
     executePlanRoute();
   }
 
-  // Service toggle pill – fires cinematic transition to opposite service dashboard
+  // Service toggle pill – fires cinematic transition to opposite service dashboard, preserving active tab
   const toggleOrdBtn = document.getElementById('toggleOrdBtn');
   const toggleVajBtn = document.getElementById('toggleVajBtn');
 
   toggleOrdBtn?.addEventListener('click', () => {
     if (currentService === 'ordinary') return;
+    const activeTab = getActiveTabId();
     if (window.BusAnimator) {
       window.BusAnimator.navigateWithBus(
-        'dashboard.html?service=ordinary',
+        `dashboard.html?service=ordinary&tab=${activeTab}`,
         'BMTC ORDINARY SERVICE',
         'Switching to City Fleet',
         false,
         'ordinary'
       );
     } else {
-      window.location.href = 'dashboard.html?service=ordinary';
+      window.location.href = `dashboard.html?service=ordinary&tab=${activeTab}`;
     }
   });
 
   toggleVajBtn?.addEventListener('click', () => {
     if (currentService === 'vajra') return;
+    const activeTab = getActiveTabId();
     if (window.BusAnimator) {
       window.BusAnimator.navigateWithBus(
-        'dashboard.html?service=vajra',
+        `dashboard.html?service=vajra&tab=${activeTab}`,
         'AC VOLVO VAJRA',
         'Switching to Premium AC Corridor',
         false,
         'vajra'
       );
     } else {
-      window.location.href = 'dashboard.html?service=vajra';
+      window.location.href = `dashboard.html?service=vajra&tab=${activeTab}`;
     }
   });
 
@@ -103,26 +105,71 @@ function updateServiceModeUI(service) {
   }
 }
 
+function normalizeTabId(rawTab) {
+  if (!rawTab) return 'tabPlanner';
+  const clean = rawTab.trim().toLowerCase();
+  if (clean === 'tabplanner' || clean === 'planner' || clean === 'routeplanner' || clean === 'map') return 'tabPlanner';
+  if (clean === 'tabfare' || clean === 'fare' || clean === 'ticket' || clean === 'farecalculator') return 'tabFare';
+  if (clean === 'tabcrowd' || clean === 'crowd' || clean === 'crowdprediction') return 'tabCrowd';
+  if (clean === 'tabalerts' || clean === 'alerts' || clean === 'alert' || clean === 'smartservicealerts') return 'tabAlerts';
+  if (clean === 'tabcomplaints' || clean === 'complaints' || clean === 'complaint' || clean === 'grievance' || clean === 'grievances') return 'tabComplaints';
+  return 'tabPlanner';
+}
+
+function getActiveTabId() {
+  const activeBtn = document.querySelector('.tab-btn.is-active');
+  return activeBtn ? activeBtn.getAttribute('data-tab') : 'tabPlanner';
+}
+
+function switchTab(tabId, updateUrl = true) {
+  const targetId = normalizeTabId(tabId);
+  const tabs = document.querySelectorAll('.tab-btn');
+  const targetTab = document.querySelector(`.tab-btn[data-tab="${targetId}"]`);
+  const targetPanel = document.getElementById(targetId);
+
+  if (!targetPanel) return;
+
+  tabs.forEach(t => t.classList.remove('is-active'));
+  if (targetTab) targetTab.classList.add('is-active');
+
+  document.querySelectorAll('.tab-panel').forEach(p => p.style.display = 'none');
+  targetPanel.style.display = 'block';
+
+  if (updateUrl) {
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set('tab', targetId);
+      window.history.replaceState({}, '', url.toString());
+    } catch (_) {}
+  }
+
+  // Invalidate map size if switching to planner tab
+  if (targetId === 'tabPlanner') {
+    setTimeout(() => {
+      if (window.BMTCMapController && window.BMTCMapController.initMap) {
+        window.BMTCMapController.initMap('bmtcMap').invalidateSize();
+      }
+    }, 100);
+  }
+}
+
 function initTabNavigation() {
   const tabs = document.querySelectorAll('.tab-btn');
   tabs.forEach(tab => {
     tab.addEventListener('click', () => {
-      tabs.forEach(t => t.classList.remove('is-active'));
-      tab.classList.add('is-active');
-
       const targetId = tab.getAttribute('data-tab');
-      document.querySelectorAll('.tab-panel').forEach(p => p.style.display = 'none');
-      const panel = document.getElementById(targetId);
-      if (panel) panel.style.display = 'block';
-
-      // Invalidate map size if switching to planner tab
-      if (targetId === 'tabPlanner') {
-        setTimeout(() => {
-          window.BMTCMapController.initMap('bmtcMap').invalidateSize();
-        }, 100);
-      }
+      switchTab(targetId, true);
     });
   });
+
+  // Check URL query parameters for initial tab
+  const urlParams = new URLSearchParams(window.location.search);
+  const initialTab = urlParams.get('tab');
+  if (initialTab) {
+    switchTab(initialTab, false);
+  } else {
+    switchTab('tabPlanner', false);
+  }
 }
 
 function setupRoutePlanner() {
@@ -211,12 +258,10 @@ async function checkLiveFarePreview() {
       const distPill = document.getElementById('liveDistPill');
       const ordFare = document.getElementById('liveFareOrdinary');
       const vajFare = document.getElementById('liveFareVajra');
-      const forex = document.getElementById('liveFareForex');
 
       if (distPill) distPill.textContent = `~${res.distance_km || 10} km • ${res.stages || 5} Stages`;
       if (ordFare) ordFare.textContent = `Ordinary: ₹${res.comparison?.ordinary_fare || res.total_fare}`;
       if (vajFare) vajFare.textContent = `AC Volvo: ₹${res.comparison?.vajra_fare || (res.total_fare + 15)}`;
-      if (forex) forex.textContent = `(${res.foreigner_friendly?.usd || '$0.25'} USD / ${res.foreigner_friendly?.eur || '€0.23'} EUR)`;
 
       liveBox.style.display = 'block';
     }
@@ -528,7 +573,6 @@ function renderJourneySummary(journey) {
         <div style="font-size:0.75rem; color:#77808C; font-weight:700;">EST. FARE</div>
         <div style="display:flex; align-items:baseline; gap:6px;">
           <span style="font-size:1.3rem; font-weight:800; color:#2E7D32;">₹${fare.total_fare || '20'}</span>
-          <span style="font-size:0.78rem; font-weight:700; color:#64748B;">($${((fare.total_fare || 20) / 86.0).toFixed(2)} USD)</span>
         </div>
       </div>
     </div>
@@ -750,16 +794,6 @@ function setupFareCalculator() {
       // Update distance if calculated from stops
       if (res.distance_km && distInput) {
         distInput.value = res.distance_km;
-      }
-
-      // Update Foreigner-Friendly Currency Pills
-      if (res.foreigner_friendly) {
-        const usdEl = document.getElementById('forexUsdBadge');
-        const eurEl = document.getElementById('forexEurBadge');
-        const gbpEl = document.getElementById('forexGbpBadge');
-        if (usdEl) usdEl.textContent = `💵 ${res.foreigner_friendly.usd} USD`;
-        if (eurEl) eurEl.textContent = `💶 ${res.foreigner_friendly.eur} EUR`;
-        if (gbpEl) gbpEl.textContent = `💷 ${res.foreigner_friendly.gbp} GBP`;
       }
 
       // Update Comparative Ordinary vs AC Volvo Displays

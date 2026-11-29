@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#102B49">
   <title>SANCHARA | BMTC Intelligent Transit Dashboard</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚌</text></svg>">
 
   <!-- Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,7 +39,6 @@
 
     <nav class="header-nav">
       <a href="./" class="nav-link-btn">← Service Depot</a>
-      <a href="admin.html" class="nav-link-btn btn-admin">Admin Portal</a>
     </nav>
   </header>
 
@@ -117,13 +117,12 @@
                 <span style="font-size:0.75rem; font-weight:800; color:#2E7D32; text-transform:uppercase; letter-spacing:0.06em;">⚡ Instant Fare Estimation</span>
                 <span id="liveDistPill" style="font-size:0.75rem; font-weight:700; color:#173B64; background:#E8F0F8; padding:2px 8px; border-radius:999px;">~0 km</span>
               </div>
-              <div style="display:flex; gap:12px; align-items:baseline; margin:6px 0 4px;">
+              <div style="display:flex; gap:16px; align-items:baseline; margin:6px 0 4px;">
                 <span id="liveFareOrdinary" style="font-size:1.35rem; font-weight:800; color:#173B64;">₹0</span>
                 <span id="liveFareVajra" style="font-size:1.05rem; font-weight:700; color:#D97662;">AC: ₹0</span>
-                <span id="liveFareForex" style="font-size:0.85rem; font-weight:600; color:#64748B;">($0.00 USD)</span>
               </div>
               <div style="font-size:0.78rem; color:#64748B;">
-                Foreigner-friendly fare computed directly between selected stops. Click below for complete route & timeline.
+                Official notified BMTC fare computed between selected stops. Click below for complete route & timeline.
               </div>
             </div>
 
@@ -215,11 +214,11 @@
         <div class="card-panel">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
             <h3 style="font-size:1.35rem; color:#173B64; margin:0;">BMTC Fare Calculator</h3>
-            <span class="badge" style="background:#E8F5E9; color:#2E7D32; font-weight:700;">🌐 Foreigner Friendly</span>
+            <span class="badge" style="background:#E8F5E9; color:#2E7D32; font-weight:700;">Official BMTC Tariff</span>
           </div>
 
           <p style="font-size:0.85rem; color:#64748B; margin-bottom:16px;">
-            Select any two bus stops in Bengaluru to calculate the exact government-notified transit fare and tourist currency conversion.
+            Select any two bus stops in Bengaluru to calculate the exact government-notified transit fare.
           </p>
 
           <!-- Origin Stop with Autocomplete -->
@@ -296,20 +295,7 @@
             </div>
 
             <!-- Big Rupee Display -->
-            <div id="calcTotalFareDisplay" style="font-size:3.8rem; font-weight:900; color:#173B64; line-height:1; margin:8px 0;">₹20</div>
-
-            <!-- Foreigner-Friendly Currency Pills -->
-            <div style="display:flex; justify-content:center; gap:8px; margin-bottom:14px;">
-              <span id="forexUsdBadge" class="badge" style="background:#FFF9EF; border:1px solid #E6DFD2; color:#102B49; font-size:0.85rem; font-weight:700; padding:4px 10px;">
-                💵 $0.23 USD
-              </span>
-              <span id="forexEurBadge" class="badge" style="background:#FFF9EF; border:1px solid #E6DFD2; color:#102B49; font-size:0.85rem; font-weight:700; padding:4px 10px;">
-                💶 €0.22 EUR
-              </span>
-              <span id="forexGbpBadge" class="badge" style="background:#FFF9EF; border:1px solid #E6DFD2; color:#102B49; font-size:0.85rem; font-weight:700; padding:4px 10px;">
-                💷 £0.18 GBP
-              </span>
-            </div>
+            <div id="calcTotalFareDisplay" style="font-size:3.8rem; font-weight:900; color:#173B64; line-height:1; margin:8px 0 16px;">₹20</div>
             
             <h4 id="calcScheduleName" style="color:#202B38; margin:0 0 6px; font-size:1.15rem;">BMTC Ordinary City Service</h4>
             <p id="calcStageBreakdown" style="color:#64748B; font-size:0.92rem; margin:0 0 20px;">
@@ -336,10 +322,10 @@
             <div style="font-size:0.78rem; color:#64748B; margin-top:8px;">Instant digital ticket generation with verifiable QR code</div>
           </div>
 
-          <!-- Foreigner & Tourist Commuter Guidance Panel -->
+          <!-- BMTC Commuter Transit & Pass Guide -->
           <div class="card-panel" style="padding:18px 22px; background:#FFFDF9; border-left:4px solid #D97662;">
             <h4 style="font-size:0.98rem; color:#173B64; margin:0 0 8px; display:flex; align-items:center; gap:8px;">
-              <span>🧭 International Visitor & Tourist Transit Guide</span>
+              <span>🧭 BMTC Commuter Transit & Pass Guide</span>
             </h4>
             <ul style="font-size:0.86rem; color:#475569; margin:0; padding-left:18px; line-height:1.6;">
               <li><b>Payment methods on the bus:</b> You can pay the conductor directly via Indian UPI apps (Google Pay, PhonePe) by scanning the conductor's dynamic machine QR, or in cash (carry small ₹10, ₹20, or ₹50 notes).</li>
@@ -558,15 +544,5 @@
   <script src="js/bus-animator.js"></script>
   <script src="js/map-controller.js"></script>
   <script src="js/dashboard-app.js"></script>
-
-  <!-- Toggle Switch Bus Animation Handler -->
-  <script>
-    document.getElementById('toggleOrdBtn')?.addEventListener('click', () => {
-      window.BusAnimator.navigateWithBus('dashboard.html?service=ordinary', 'BMTC ORDINARY', 'Switching to City Bus Fleet', false, 'ordinary');
-    });
-    document.getElementById('toggleVajBtn')?.addEventListener('click', () => {
-      window.BusAnimator.navigateWithBus('dashboard.html?service=vajra', 'VAJRA AC VOLVO', 'Switching to AC Volvo Corridor', false, 'vajra');
-    });
-  </script>
 </body>
 </html>
