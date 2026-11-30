@@ -35,6 +35,10 @@ crowd_predictor = get_crowd_predictor()
 # PAGE ROUTING & STATIC ASSET DELIVERY
 # ==========================================
 
+@app.route('/favicon.ico')
+def serve_favicon():
+    return ('', 204)
+
 @app.route('/')
 def serve_index():
     return send_from_directory(FRONTEND_DIR, 'index.html')
@@ -48,11 +52,6 @@ def serve_bmtc_selection():
 @app.route('/bmtc/dashboard.html')
 def serve_bmtc_dashboard():
     return send_from_directory(os.path.join(FRONTEND_DIR, 'bmtc'), 'dashboard.html')
-
-@app.route('/bmtc/admin')
-@app.route('/bmtc/admin.html')
-def serve_bmtc_admin():
-    return send_from_directory(os.path.join(FRONTEND_DIR, 'bmtc'), 'admin.html')
 
 # ---- METRO pages -------------------------------------------------------
 # The metro website is a React app that we "build" into plain files inside frontend/metro/.
@@ -238,25 +237,12 @@ def calculate_fare():
     ord_calc = fare_engine.compute_fare(service="Ordinary", distance_km=distance_km, stages=stages, passenger_count=passenger_count, concession=concession)
     vaj_calc = fare_engine.compute_fare(service="Vajra", distance_km=distance_km, stages=stages, passenger_count=passenger_count, concession=concession)
 
-    # Foreigner-friendly currency equivalents
-    inr_total = result["total_fare"]
-    usd_val = round(inr_total / 86.0, 2)
-    eur_val = round(inr_total / 93.0, 2)
-    gbp_val = round(inr_total / 110.0, 2)
-
     result["origin"] = origin
     result["destination"] = destination
     result["distance_km"] = distance_km
     result["comparison"] = {
         "ordinary_fare": ord_calc["total_fare"],
         "vajra_fare": vaj_calc["total_fare"]
-    }
-    result["foreigner_friendly"] = {
-        "usd": f"${usd_val:.2f}",
-        "eur": f"€{eur_val:.2f}",
-        "gbp": f"£{gbp_val:.2f}",
-        "summary": f"₹{inr_total} (approx ${usd_val:.2f} USD / €{eur_val:.2f} EUR)",
-        "tourist_advice": "Conductors accept UPI / Google Pay QR scan or cash in ₹10/₹20/₹50 notes. Unlimited Day Pass available from conductor: ₹70 (Ordinary) / ₹120 (AC Volvo)."
     }
     return jsonify(result)
 
