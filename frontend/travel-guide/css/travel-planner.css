@@ -2,15 +2,16 @@
    SANCHARA – Travel Guide (warm black + peach theme)
    ========================================================= */
 
+
 :root {
-  --black: #14110F;
-  --charcoal: #1D1916;
-  --ash: #352D28;
-  --peach: #F4C6AD;
-  --peach-dark: #E8B091;
-  --antique-white: #FAEBD7;
-  --warm-grey: #B3A59A;
-  --burgundy: #702D3C;
+  --black: #0F3F49;
+  --charcoal: #164F59;
+  --ash: #54777B;
+  --peach: #ECE0DF;
+  --peach-dark: #D8C8C7;
+  --antique-white: #ECE0DF;
+  --warm-grey: #C5B9B8;
+  --burgundy: #7F0508;
 
   --radius-lg: 24px;
   --radius-md: 16px;
@@ -20,50 +21,53 @@
   --font-sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
+
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+
 
 body {
   margin: 0;
   font-family: var(--font-sans);
-  color: var(--antique-white);
+  color: #0F3F49;
   line-height: 1.6;
-  background-color: var(--black);
+  background-color: #ECE0DF;
 }
 
+
 /* ---------- Background photo ---------- */
+
 .page-background {
   position: fixed;
   inset: 0;
   z-index: -1;
-  /* >>> BACKGROUND IMAGE PLACEHOLDER: replace PASTE_BACKGROUND_IMAGE_URL_HERE <<< */
-  background-image: url("../assets/images/Banaglore%20-%20Background%20-%20lib.jpg ");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-color: var(--black);
+  background-image: none;
+  background-color: #ECE0DF;
 }
 
 .page-background::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(20, 17, 15, 0.85);
+  background: transparent;
 }
+
 
 /* ---------- Page and main container ---------- */
 .page { min-height: 100vh; padding: 48px 20px; }
+
 
 .main-container {
   max-width: 1180px;
   margin: 0 auto;
   padding: 64px 44px 40px;
-  background: rgba(20, 17, 15, 0.7);
+  background: #0F3F49;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border: 1px solid var(--ash);
+  border: 1px solid #54777B;
   border-radius: var(--radius-lg);
 }
+
 
 /* ---------- Header ---------- */
 .site-header { text-align: center; margin-bottom: 44px; }
@@ -1211,4 +1215,920 @@ body {
 /* Make map controls visible */
 .leaflet-control {
     border-radius: 8px;
+}
+
+/* =========================================
+   SANCHARA MAP - COLLEGE COLOUR THEME
+========================================= */
+
+/* Destination popup */
+.leaflet-popup-content-wrapper {
+    background: #0F3F49 !important;
+    color: #ECE0DF !important;
+    border: 2px solid #7F0508;
+    border-radius: 12px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.3);
+}
+
+.leaflet-popup-content {
+    color: #ECE0DF !important;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.leaflet-popup-content h3,
+.leaflet-popup-content p,
+.leaflet-popup-content strong {
+    color: #ECE0DF !important;
+}
+
+.leaflet-popup-content a {
+    display: inline-block;
+    background: #7F0508;
+    color: #ECE0DF !important;
+    padding: 9px 14px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.leaflet-popup-content a:hover {
+    background: #ECE0DF;
+    color: #0F3F49 !important;
+}
+
+.leaflet-popup-tip {
+    background: #0F3F49 !important;
+}
+
+/* Route instructions panel */
+.leaflet-routing-container {
+    background: #0F3F49 !important;
+    color: #ECE0DF !important;
+    border: 2px solid #7F0508 !important;
+    border-radius: 12px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.3);
+}
+
+.leaflet-routing-container *,
+.leaflet-routing-container h2,
+.leaflet-routing-container h3,
+.leaflet-routing-container td,
+.leaflet-routing-container th {
+    color: #ECE0DF !important;
+}
+
+.leaflet-routing-alt {
+    background: #0F3F49 !important;
+    color: #ECE0DF !important;
+}
+
+.leaflet-routing-alt tr:hover {
+    background: #164F59 !important;
+}
+
+.leaflet-routing-alt table {
+    border-color: #54777B !important;
+}
+
+/* Route instruction links */
+.leaflet-routing-container a {
+    color: #F1C7C7 !important;
+}
+
+/* Map controls */
+.leaflet-control-zoom a {
+    background: #0F3F49 !important;
+    color: #ECE0DF !important;
+    border-color: #54777B !important;
+}
+/* Small elegant Home button */
+
+/* Home button inside SANCHARA header */
+.site-header {
+    position: relative;
+    text-align: center;
+    margin-bottom: 44px;
+}
+
+.back-home-btn {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 20;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 8px 13px;
+    background: #7F0508;
+    color: #ECE0DF;
+
+    border: 1px solid #ECE0DF;
+    border-radius: 5px;
+
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.back-home-btn:hover {
+    background: #ECE0DF;
+    color: #0F3F49;
+}
+
+/* =========================================
+   SANCHARA AI CHAT - PROFESSIONAL DESIGN
+   Aquamarine | Concrete | Burgundy
+========================================= */
+
+/* Chat message container */
+
+.chat-messages {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    max-height: 460px;
+    overflow-y: auto;
+    padding: 22px;
+    margin-top: 20px;
+
+    background: #164F59;
+    border: 1px solid #54777B;
+    border-radius: 18px;
+
+    scroll-behavior: smooth;
+}
+
+/* Common message styling */
+
+.chat-message {
+    max-width: 88%;
+    padding: 18px 22px;
+    border-radius: 16px;
+
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.75;
+
+    overflow-wrap: break-word;
+}
+
+/* User message */
+
+.user-message {
+    align-self: flex-end;
+
+    background: #7F0508;
+    color: #ECE0DF;
+
+    border: 1px solid #9B292B;
+    border-bottom-right-radius: 4px;
+}
+
+/* SANCHARA AI message */
+
+.bot-message {
+    align-self: flex-start;
+
+    background: #ECE0DF;
+    color: #0F3F49;
+
+    border: 1px solid #D8C8C7;
+    border-bottom-left-radius: 4px;
+}
+
+/* AI headings */
+
+.bot-message h1,
+.bot-message h2,
+.bot-message h3 {
+    color: #0F3F49;
+    line-height: 1.35;
+    font-weight: 800;
+    margin: 18px 0 10px;
+}
+
+.bot-message h1 {
+    font-size: 22px;
+}
+
+.bot-message h2 {
+    font-size: 19px;
+}
+
+.bot-message h3 {
+    font-size: 16px;
+}
+
+/* Paragraph spacing */
+
+.bot-message p {
+    margin: 9px 0;
+}
+
+/* Important words */
+
+.bot-message strong {
+    color: #7F0508;
+    font-weight: 800;
+}
+
+/* Lists */
+
+.bot-message ul,
+.bot-message ol {
+    padding-left: 25px;
+    margin: 12px 0 18px;
+}
+
+.bot-message li {
+    padding-left: 5px;
+    margin-bottom: 8px;
+}
+
+.bot-message li::marker {
+    color: #7F0508;
+    font-weight: bold;
+}
+
+/* Loading message */
+
+.bot-message:has(+ .loading-message) {
+    opacity: 0.8;
+}
+
+/* Scrollbar */
+
+.chat-messages::-webkit-scrollbar {
+    width: 7px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb {
+    background: #54777B;
+    border-radius: 10px;
+}
+
+.chat-messages::-webkit-scrollbar-track {
+    background: #164F59;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 600px) {
+
+    .chat-messages {
+        padding: 12px;
+        max-height: 420px;
+    }
+
+    .chat-message {
+        max-width: 96%;
+        padding: 14px;
+        font-size: 13px;
+    }
+
+    .bot-message h1 {
+        font-size: 19px;
+    }
+
+    .bot-message h2 {
+        font-size: 17px;
+    }
+}
+
+/* =============================================
+   UNIFIED JOURNEY PLANNER - MY TRIP
+============================================= */
+
+.unified-journey-panel {
+    margin: 28px 0;
+    padding: 26px;
+    background: #f5f1ed;
+    border: 1px solid #ded4ce;
+    border-radius: 18px;
+}
+
+.journey-panel-heading span {
+    color: #7F0508;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.journey-panel-heading h3 {
+    color: #164F59;
+    margin: 10px 0 6px;
+}
+
+.journey-panel-heading p {
+    color: #666;
+}
+
+.journey-search-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 14px;
+    align-items: end;
+    margin-top: 22px;
+}
+
+.journey-search-fields label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.journey-search-fields input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #c9c1bb;
+    border-radius: 9px;
+    font-size: 14px;
+}
+
+#find-journey-btn {
+    padding: 14px 20px;
+    border: none;
+    border-radius: 9px;
+    background: #164F59;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#find-journey-btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+#journey-error {
+    color: #a00000;
+    margin-top: 12px;
+}
+
+#journey-loading {
+    margin-top: 16px;
+    color: #164F59;
+}
+
+#journey-results {
+    margin-top: 22px;
+}
+
+.journey-result-card {
+    background: white;
+    border: 1px solid #ded4ce;
+    border-radius: 13px;
+    padding: 18px;
+    margin-top: 14px;
+}
+
+.journey-result-card h4 {
+    color: #164F59;
+    margin-top: 0;
+}
+
+.journey-leg {
+    padding: 12px;
+    margin-top: 10px;
+    border-left: 4px solid #164F59;
+    background: #f7f8f6;
+    border-radius: 5px;
+}
+
+.journey-leg p {
+    margin: 6px 0;
+}
+
+@media (max-width: 700px) {
+    .journey-search-fields {
+        grid-template-columns: 1fr;
+    }
+
+    #find-journey-btn {
+        width: 100%;
+    }
+}
+
+/* SAVED DESTINATIONS IN JOURNEY PLANNER */
+
+.saved-journey-list {
+    margin-top: 25px;
+}
+
+.saved-journey-list h4 {
+    color: #164F59;
+    margin-bottom: 5px;
+}
+
+#journey-destination-count {
+    color: #777;
+    font-size: 13px;
+}
+
+.journey-stop-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px;
+    margin: 10px 0;
+    background: white;
+    border: 1px solid #e5ded8;
+    border-radius: 10px;
+}
+
+.journey-stop-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #164F59;
+    color: white;
+    font-weight: bold;
+}
+
+.journey-stop-item strong,
+.journey-stop-item small {
+    display: block;
+}
+
+.journey-stop-item small {
+    color: #777;
+    margin-top: 4px;
+}
+
+#journey-results {
+    margin-top: 18px;
+    color: #164F59;
+}
+
+/* RESTORE SANCHARA DARK TEAL THEME - JOURNEY PLANNER ONLY */
+
+.my-trip-section {
+    background: #0F3F49 !important;
+    border: 1px solid #54777B !important;
+    color: #ECE0DF !important;
+}
+
+.my-trip-header h2,
+.my-trip-header p {
+    color: #ECE0DF !important;
+}
+
+.trip-count {
+    background: #164F59 !important;
+    color: #ECE0DF !important;
+}
+
+.trip-destination-card {
+    background: #164F59 !important;
+    border-color: #54777B !important;
+}
+
+.trip-destination-info h3,
+.trip-destination-info p {
+    color: #ECE0DF !important;
+}
+
+.trip-destination-icon {
+    background: #0F3F49 !important;
+    color: #ECE0DF !important;
+}
+
+.unified-journey-panel {
+    background: #164F59 !important;
+    border-color: #54777B !important;
+}
+
+.journey-panel-heading h3,
+.journey-panel-heading p,
+.journey-search-fields label,
+.saved-journey-list h4 {
+    color: #ECE0DF !important;
+}
+
+.journey-search-fields input {
+    background: #0F3F49 !important;
+    color: #ECE0DF !important;
+    border-color: #54777B !important;
+}
+
+.journey-search-fields input::placeholder {
+    color: #C5B9B8 !important;
+}
+
+.journey-result-card {
+    background: #0F3F49 !important;
+    border-color: #54777B !important;
+}
+
+.journey-result-card h4,
+#journey-results {
+    color: #ECE0DF !important;
+}
+
+.journey-leg {
+    background: #164F59 !important;
+    border-left-color: #7F0508 !important;
+    color: #ECE0DF !important;
+}
+
+.journey-stop-item {
+    background: #164F59 !important;
+    border-color: #54777B !important;
+    color: #ECE0DF !important;
+}
+
+.journey-stop-item strong,
+.journey-stop-item small,
+#journey-destination-count {
+    color: #ECE0DF !important;
+}
+
+.journey-stop-number {
+    background: #7F0508 !important;
+    color: #ECE0DF !important;
+}
+
+/* ==========================================
+   MY TRIP — FRIEND'S DESIGN
+   ONLY THIS SECTION IS AFFECTED
+========================================== */
+
+#my-trip {
+    background: #0F3F49;
+    border: 1px solid #54777B;
+    border-radius: 24px;
+    padding: 32px;
+    color: #ECE0DF;
+}
+
+/* Inner journey panel */
+#my-trip .unified-journey-panel {
+    background: linear-gradient(145deg, #164F59, #1B626B);
+    border: 1px solid #54777B;
+    border-radius: 20px;
+    padding: 28px;
+    margin: 0;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+/* Heading */
+#my-trip .journey-panel-heading span {
+    color: #F1C7C7;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+#my-trip .journey-panel-heading h3 {
+    color: #ECE0DF;
+    font-size: 24px;
+    font-family: var(--font-sans);
+    font-weight: 600;
+}
+
+#my-trip .journey-panel-heading p {
+    color: #D8C8C7;
+    font-size: 14px;
+}
+
+/* Origin input and button layout */
+#my-trip .journey-search-fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 16px;
+    align-items: end;
+    margin-top: 24px;
+}
+
+#my-trip .journey-search-fields label {
+    color: #ECE0DF;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#my-trip .journey-search-fields input {
+    width: 100%;
+    background: #0F3F49;
+    color: #ECE0DF;
+    border: 1px solid #54777B;
+    border-radius: 10px;
+    padding: 13px 15px;
+}
+
+#my-trip .journey-search-fields input::placeholder {
+    color: #C5B9B8;
+}
+
+/* Build journey button */
+#my-trip #find-journey-btn {
+    background: transparent;
+    color: #ECE0DF;
+    border: 1px solid #D8C8C7;
+    border-radius: 10px;
+    padding: 14px 22px;
+    font-weight: 700;
+    transition: 0.25s ease;
+}
+
+#my-trip #find-journey-btn:hover {
+    background: #ECE0DF;
+    color: #0F3F49;
+}
+
+/* Saved destinations */
+#my-trip .saved-journey-list {
+    margin-top: 28px;
+}
+
+#my-trip .saved-journey-list h4 {
+    color: #ECE0DF;
+    font-size: 16px;
+}
+
+#my-trip #journey-destination-count {
+    color: #D8C8C7;
+    font-size: 13px;
+}
+
+/* Individual destination row */
+#my-trip .journey-stop-item {
+    background: transparent;
+    border: 1px solid #54777B;
+    border-radius: 12px;
+    padding: 16px;
+    margin: 10px 0;
+    transition: 0.25s ease;
+}
+
+#my-trip .journey-stop-item:hover {
+    background: #164F59;
+    border-color: #ECE0DF;
+}
+
+#my-trip .journey-stop-item strong {
+    color: #ECE0DF;
+    font-size: 15px;
+}
+
+#my-trip .journey-stop-item small {
+    color: #D8C8C7;
+}
+
+/* Number circles */
+#my-trip .journey-stop-number {
+    background: #7F0508;
+    color: #ECE0DF;
+    min-width: 30px;
+    height: 30px;
+    border: 1px solid #B44A4C;
+}
+
+/* Route results */
+#my-trip #journey-results {
+    color: #ECE0DF;
+    margin-top: 24px;
+}
+
+#my-trip .journey-result-card {
+    background: #164F59;
+    border: 1px solid #54777B;
+    border-radius: 15px;
+    padding: 20px;
+    margin-top: 16px;
+}
+
+#my-trip .journey-result-card h4 {
+    color: #ECE0DF;
+}
+
+#my-trip .journey-leg {
+    background: #0F3F49;
+    color: #ECE0DF;
+    border-left: 4px solid #7F0508;
+    border-radius: 8px;
+    padding: 15px;
+}
+
+#my-trip .journey-leg p {
+    color: #ECE0DF;
+}
+
+/* Trip buttons */
+#my-trip .trip-action-button {
+    background: #164F59;
+    color: #ECE0DF;
+    border: 1px solid #54777B;
+    border-radius: 10px;
+}
+
+#my-trip .trip-action-button:hover {
+    background: #ECE0DF;
+    color: #0F3F49;
+}
+
+#my-trip .clear-trip-button {
+    background: #ECE0DF;
+    color: #7F0508;
+    border: 1px solid #D8C8C7;
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+    #my-trip {
+        padding: 16px;
+    }
+
+    #my-trip .unified-journey-panel {
+        padding: 18px;
+    }
+
+    #my-trip .journey-search-fields {
+        grid-template-columns: 1fr;
+    }
+
+    #my-trip #find-journey-btn {
+        width: 100%;
+    }
+}
+/* =============================================
+   JOURNEY DESTINATION CARDS - REFINED THEME
+============================================= */
+
+.unified-journey-panel {
+    background: linear-gradient(
+        145deg,
+        #164F59,
+        #0F3F49
+    ) !important;
+
+    border: 1px solid #54777B !important;
+    border-radius: 22px !important;
+    padding: 30px !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+.journey-stop-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    padding: 18px 20px;
+    margin: 12px 0;
+
+    background: rgba(255, 255, 255, 0.04) !important;
+
+    border: 1px solid #54777B !important;
+    border-radius: 14px !important;
+
+    transition: all 0.25s ease;
+}
+
+.journey-stop-item:hover {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border-color: #ECE0DF !important;
+    transform: translateY(-2px);
+}
+
+.journey-stop-number {
+    flex-shrink: 0;
+
+    width: 34px;
+    min-width: 34px;
+    height: 34px;
+
+    background: #7F0508 !important;
+    color: #ECE0DF !important;
+
+    border: 1px solid #9B292B;
+    border-radius: 50%;
+
+    font-weight: 700;
+}
+
+.journey-stop-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.journey-stop-item strong {
+    color: #ECE0DF !important;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.journey-stop-item small {
+    color: #C5B9B8 !important;
+    font-size: 12px;
+}
+
+/* Individual remove button */
+
+.remove-journey-stop {
+    flex-shrink: 0;
+
+    padding: 9px 13px;
+
+    background: transparent;
+    color: #F1C7C7;
+
+    border: 1px solid #7F0508;
+    border-radius: 8px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.remove-journey-stop:hover {
+    background: #7F0508;
+    color: #ECE0DF;
+    border-color: #9B292B;
+}
+
+/* Responsive layout */
+
+@media (max-width: 600px) {
+
+    .unified-journey-panel {
+        padding: 18px !important;
+    }
+
+    .journey-stop-item {
+        gap: 10px;
+        padding: 13px;
+    }
+
+    .remove-journey-stop {
+        padding: 8px;
+        font-size: 11px;
+    }
+}
+/* =========================================
+   SANCHARA - STYLISH BMTC & METRO JOURNEY CARDS
+   ========================================= */
+
+.journey-result-leg {
+    background: #164F59;
+    border: 1px solid #54777B;
+    border-radius: 20px;
+    padding: 24px;
+    margin: 25px 0;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.journey-route-option {
+    background: #0F3F49 !important;
+    border: 1px solid #54777B !important;
+    border-radius: 18px !important;
+    padding: 22px !important;
+    margin: 18px 0 !important;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.journey-route-option:hover {
+    transform: translateY(-3px);
+    border-color: #ECE0DF !important;
+}
+
+.journey-route-option h5 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 22px !important;
+    letter-spacing: 0.5px;
+}
+
+.journey-route-option h6 {
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.journey-route-option span {
+    line-height: 1.6;
+}
+
+.journey-route-option p {
+    line-height: 1.7;
+}
+
+.journey-result-leg h4 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 25px !important;
+}
+
+@media (max-width: 600px) {
+    .journey-result-leg {
+        padding: 15px;
+    }
+
+    .journey-route-option {
+        padding: 15px !important;
+    }
 }
