@@ -573,3 +573,328 @@ if (showTripRouteButton) {
     });
 
 }
+
+ // =============================================
+ // SANCHARA - LIVE RIDE NAVIGATION
+ // =============================================
+
+(function () {
+
+    console.log("SANCHARA RIDE FIX LOADED");
+
+    const rideControl = L.control({
+        position: "topright"
+    });
+
+    let gpsWatchId = null;
+    let gpsMarker = null;
+    let gpsTrackLine = null;
+let gpsTrackPoints = [];
+
+    rideControl.onAdd = function (map) {
+
+        const panel = L.DomUtil.create("div");
+
+        panel.style.cssText = `
+            background: #0F3F49;
+            padding: 12px;
+            border-radius: 12px;
+            min-width: 145px;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            border: 1px solid #ECE6DF;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.3);
+        `;
+
+        panel.innerHTML = `
+            <strong style="color:#ECE6DF;text-align:center;">
+                YOUR RIDE
+            </strong>
+
+            <button id="sanchara-start-ride" type="button">
+                ▶ Start Ride
+            </button>
+
+            <button id="sanchara-stop-ride" type="button">
+                ■ Exit Ride
+            </button>
+
+            <div id="sanchara-ride-status"
+                 style="color:#ECE6DF;font-size:11px;text-align:center;">
+                Ride not started
+            </div>
+        `;
+
+        const start = panel.querySelector("#sanchara-start-ride");
+        const stop = panel.querySelector("#sanchara-stop-ride");
+        const status = panel.querySelector("#sanchara-ride-status");
+
+        start.style.cssText =
+            "padding:10px;background:#ECE6DF;color:#0F3F49;border:0;border-radius:7px;font-weight:bold;cursor:pointer;";
+
+        stop.style.cssText =
+            "padding:10px;background:transparent;color:#ECE6DF;border:1px solid #ECE6DF;border-radius:7px;cursor:pointer;";
+
+        L.DomEvent.disableClickPropagation(panel);
+        L.DomEvent.disableScrollPropagation(panel);
+
+        start.onclick = function () {
+
+            if (!navigator.geolocation) {
+                status.textContent = "GPS not supported";
+                return;
+            }
+
+            if (gpsWatchId !== null) return;
+
+            status.textContent = "Requesting location...";
+
+            gpsWatchId = navigator.geolocation.watchPosition(
+
+                function (position) {
+
+                    const point = [
+                        position.coords.latitude,
+                        position.coords.longitude
+                    ];
+                    // Record GPS points and draw the travelled route
+gpsTrackPoints.push(point);
+
+if (!gpsTrackLine) {
+    gpsTrackLine = L.polyline(gpsTrackPoints, {
+        color: "#7F0508",
+        weight: 6,
+        opacity: 0.9
+    }).addTo(map);
+} else {
+    gpsTrackLine.setLatLngs(gpsTrackPoints);
+}
+
+                    if (!gpsMarker) {
+                        gpsMarker = L.circleMarker(point, {
+                            radius: 9,
+                            color: "#FFFFFF",
+                            weight: 3,
+                            fillColor: "#7F0508",
+                            fillOpacity: 1
+                        }).addTo(map);
+                    } else {
+                        gpsMarker.setLatLng(point);
+                    }
+
+                    map.panTo(point);
+
+                    status.textContent =
+                        "Ride active · ±" +
+                        Math.round(position.coords.accuracy) + " m";
+
+                },
+
+                function (error) {
+
+                    status.textContent =
+                        error.code === 1
+                            ? "Allow location permission"
+                            : "GPS unavailable";
+
+                    if (gpsWatchId !== null) {
+                        navigator.geolocation.clearWatch(gpsWatchId);
+                        gpsWatchId = null;
+                    }
+
+                },
+
+                {
+                    enableHighAccuracy: true,
+                    maximumAge: 1000,
+                    timeout: 20000
+                }
+
+            );
+
+        };
+
+        stop.onclick = function () {
+
+            if (gpsWatchId !== null) {
+                navigator.geolocation.clearWatch(gpsWatchId);
+                gpsWatchId = null;
+            }
+
+            if (gpsMarker) {
+                map.removeLayer(gpsMarker);
+                gpsMarker = null;
+            }
+            if (gpsTrackLine) {
+    map.removeLayer(gpsTrackLine);
+    gpsTrackLine = null;
+}
+
+gpsTrackPoints = [];
+
+            status.textContent = "Ride stopped";
+
+        };
+
+        return panel;
+    };
+
+    rideControl.addTo(sancharaMap);
+
+    console.log("SANCHARA RIDE CONTROL ADDED");
+
+})();
+
+// =============================================
+// SANCHARA - DRAW CALCULATED JOURNEY ON MAP
+// =============================================
+
+const sancharaJourneyLayer = L.layerGroup().addTo(sancharaMap);
+
+window.showSancharaJourneyOnMap = function (journeyData) {
+
+    if (!journeyData || !journeyData.data) {
+        alert("Please calculate your journey first.");
+        return;
+    }
+
+    const data = journeyData.data;
+    const origin = journeyData.origin;
+    const destinations = journeyData.destinations || [];
+
+    if (!data.success || !Array.isArray(data.legs)) {
+        alert("No calculated journey is available.");
+        return;
+    }
+
+    sancharaJourneyLayer.clearLayers();
+
+    const bounds = [];
+
+    // Starting location
+    if (origin && origin.lat != null && origin.lng != null) {
+
+        const point = [
+            Number(origin.lat),
+            Number(origin.lng)
+        ];
+
+        L.marker(point)
+            .bindPopup("Starting Location")
+            .addTo(sancharaJourneyLayer);
+
+        bounds.push(point);
+    }
+
+    // Destination markers
+    destinations.forEach((destination, index) => {
+
+        const point = [
+            Number(destination.lat),
+            Number(destination.lng)
+        ];
+
+        L.marker(point)
+            .bindPopup("Stop " + (index + 1) + ": " + destination.name)
+            .addTo(sancharaJourneyLayer);
+
+        bounds.push(point);
+    });
+
+    // Draw route lines from backend geometry
+    data.legs.forEach(leg => {
+
+        const options = leg.options || [];
+
+        if (!options.length) return;
+
+        const selectedOption = options[0];
+
+        (selectedOption.segments || []).forEach(segment => {
+
+            const geometries = [];
+
+            if (Array.isArray(segment.geometry)) {
+                geometries.push(segment.geometry);
+            }
+
+            if (segment.mode === "BMTC" &&
+                Array.isArray(segment.legs)) {
+
+                segment.legs.forEach(busLeg => {
+
+                    if (Array.isArray(busLeg.path_coordinates)) {
+                        geometries.push(busLeg.path_coordinates);
+                    }
+
+                });
+            }
+
+            geometries.forEach(coordinates => {
+
+                const points = coordinates.map(point => {
+
+                    if (Array.isArray(point) && point.length >= 2) {
+                        return [
+                            Number(point[1]),
+                            Number(point[0])
+                        ];
+                    }
+
+                    if (point && point.lat != null && point.lng != null) {
+                        return [
+                            Number(point.lat),
+                            Number(point.lng)
+                        ];
+                    }
+
+                    return null;
+
+                }).filter(point =>
+                    point &&
+                    Number.isFinite(point[0]) &&
+                    Number.isFinite(point[1])
+                );
+
+                if (points.length < 2) return;
+
+                const color =
+                    segment.mode === "BMTC" ? "#1769aa" :
+                    segment.mode === "METRO" ? "#8b5cf6" :
+                    segment.mode === "DRIVE" ? "#e67e22" :
+                    "#159b78";
+
+                L.polyline(points, {
+                    color: color,
+                    weight: 5,
+                    opacity: 0.9
+                }).addTo(sancharaJourneyLayer);
+
+                points.forEach(point => bounds.push(point));
+
+            });
+
+        });
+
+    });
+
+    if (bounds.length) {
+        sancharaMap.fitBounds(bounds, {
+            padding: [40, 40],
+            maxZoom: 15
+        });
+    }
+
+    setTimeout(() => {
+        sancharaMap.invalidateSize();
+    }, 300);
+
+    document.getElementById("sanchara-map").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+};
+
+console.log("SANCHARA JOURNEY ROUTE DRAWING LOADED");

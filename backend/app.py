@@ -1,4 +1,4 @@
-import os
+﻿import os
 import json
 import time
 import uuid
@@ -12,6 +12,7 @@ from backend.config import (
 )
 from backend.services.dijkstra import get_router
 from backend.services.fare_engine import get_fare_engine
+from backend.services.multimodal import register_multimodal
 from backend.services.crowd_predictor import get_crowd_predictor
 from backend.services.alerts_service import AlertsService
 from backend.services.complaints_service import ComplaintsService
@@ -28,6 +29,7 @@ register_metro(app)
 
 # Pre-load services
 router = get_router()
+register_multimodal(app, router)
 fare_engine = get_fare_engine()
 crowd_predictor = get_crowd_predictor()
 
@@ -547,3 +549,4 @@ def clear_conversation():
 if __name__ == '__main__':
     print("[SANCHARA] BMTC transit server booting on http://127.0.0.1:5000 ...")
     app.run(host='0.0.0.0', port=5000, debug=False)
+

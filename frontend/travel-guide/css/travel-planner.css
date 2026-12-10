@@ -1,17 +1,17 @@
-/* =========================================================
-   SANCHARA – Travel Guide (warm black + peach theme)
+﻿/* =========================================================
+   SANCHARA â€“ Travel Guide (warm black + peach theme)
    ========================================================= */
 
 
 :root {
-  --black: #0F3F49;
-  --charcoal: #164F59;
-  --ash: #54777B;
-  --peach: #ECE0DF;
-  --peach-dark: #D8C8C7;
-  --antique-white: #ECE0DF;
-  --warm-grey: #C5B9B8;
-  --burgundy: #7F0508;
+  --black: #1B4332;
+  --charcoal: #143326;
+  --ash: #52705D;
+  --peach: #F3EBDD;
+  --peach-dark: #E4D8C3;
+  --antique-white: #F3EBDD;
+  --warm-grey: #536458;
+  --burgundy: #8A2BE2;
 
   --radius-lg: 24px;
   --radius-md: 16px;
@@ -29,9 +29,9 @@ html { scroll-behavior: smooth; }
 body {
   margin: 0;
   font-family: var(--font-sans);
-  color: #0F3F49;
+  color: #1B4332;
   line-height: 1.6;
-  background-color: #ECE0DF;
+  background-color: #F3EBDD;
 }
 
 
@@ -42,7 +42,7 @@ body {
   inset: 0;
   z-index: -1;
   background-image: none;
-  background-color: #ECE0DF;
+  background-color: #F3EBDD;
 }
 
 .page-background::after {
@@ -61,10 +61,10 @@ body {
   max-width: 1180px;
   margin: 0 auto;
   padding: 64px 44px 40px;
-  background: #0F3F49;
+  background: #1B4332;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border: 1px solid #54777B;
+  border: 1px solid #52705D;
   border-radius: var(--radius-lg);
 }
 
@@ -334,15 +334,15 @@ body {
 
 .user-message {
     align-self: flex-end;
-    background-color: #e9b8a5;
-    color: #49352e;
+    background-color: #F3EBDD;
+    color: #1B4332;
     border-bottom-right-radius: 4px;
 }
 
 .bot-message {
     align-self: flex-start;
-    background-color: #fffaf0;
-    color: #49352e;
+    background-color: #F3EBDD;
+    color: #1B4332;
     border-bottom-left-radius: 4px;
 }
 /* =========================================
@@ -475,25 +475,25 @@ body {
 
 .filter-btn {
     padding: 10px 20px;
-    border: 1px solid #F4C6AD;
+    border: 1px solid #F3EBDD;
     border-radius: 30px;
     background-color: transparent;
-    color: #FAEBD7;
+    color: #F3EBDD;
     cursor: pointer;
     font-size: 14px;
     transition: all 0.3s ease;
 }
 
 .filter-btn:hover {
-    background-color: #352D28;
-    color: #F4C6AD;
+    background-color: #143326;
+    color: #F3EBDD;
     transform: translateY(-2px);
 }
 
 .filter-btn.active {
-    background-color: #F4C6AD;
-    color: #14110F;
-    border-color: #F4C6AD;
+    background-color: #F3EBDD;
+    color: #1B4332;
+    border-color: #F3EBDD;
     font-weight: bold;
 }
 
@@ -536,9 +536,9 @@ body {
 /* Modal Container */
 
 .destination-modal-content {
-    background: #1D1916;
+    background: #143326;
 
-    border: 1px solid #352D28;
+    border: 1px solid #143326;
 
     border-radius: 20px;
 
@@ -591,7 +591,7 @@ body {
 
     background: rgba(20, 17, 15, 0.8);
 
-    color: #FAEBD7;
+    color: #F3EBDD;
 
     font-size: 28px;
 
@@ -601,8 +601,8 @@ body {
 }
 
 .close-modal:hover {
-    background: #F4C6AD;
-    color: #14110F;
+    background: #F3EBDD;
+    color: #1B4332;
 }
 
 
@@ -627,7 +627,7 @@ body {
 
 
 .modal-info h2 {
-    color: #FAEBD7;
+    color: #F3EBDD;
 
     font-size: 28px;
 
@@ -636,7 +636,7 @@ body {
 
 
 .modal-info > p {
-    color: #B3A59A;
+    color: #536458;
 
     line-height: 1.7;
 
@@ -672,14 +672,14 @@ body {
 
 
 .detail-item h4 {
-    color: #F4C6AD;
+    color: #F3EBDD;
 
     margin: 0 0 5px 0;
 }
 
 
 .detail-item p {
-    color: #B3A59A;
+    color: #536458;
 
     margin: 0;
 }
@@ -701,9 +701,9 @@ body {
 
     padding: 14px 20px;
 
-    background: #F4C6AD;
+    background: #F3EBDD;
 
-    color: #14110F;
+    color: #1B4332;
 
     text-decoration: none;
 
@@ -740,11 +740,11 @@ body {
 
     background: transparent;
 
-    border: 1px solid #F4C6AD;
+    border: 1px solid #F3EBDD;
 
     border-radius: 25px;
 
-    color: #F4C6AD;
+    color: #F3EBDD;
 
     cursor: pointer;
 
@@ -753,9 +753,9 @@ body {
 
 
 .view-details:hover {
-    background: #F4C6AD;
+    background: #F3EBDD;
 
-    color: #14110F;
+    color: #1B4332;
 }
 
 
@@ -795,9 +795,9 @@ body {
 .map-section {
     margin-top: 80px;
     padding: 30px;
-    background: #1D1916;
+    background: #143326;
     border-radius: 20px;
-    border: 1px solid #352D28;
+    border: 1px solid #143326;
 }
 
 .map-section-header {
@@ -805,13 +805,13 @@ body {
 }
 
 .map-section-header h2 {
-    color: #FAEBD7;
+    color: #F3EBDD;
     font-size: 32px;
     margin-bottom: 12px;
 }
 
 .map-section-header p {
-    color: #B3A59A;
+    color: #536458;
     line-height: 1.6;
 }
 
@@ -825,21 +825,21 @@ body {
 .map-filter {
     padding: 10px 18px;
     border-radius: 30px;
-    border: 1px solid #F4C6AD;
+    border: 1px solid #F3EBDD;
     background: transparent;
-    color: #FAEBD7;
+    color: #F3EBDD;
     cursor: pointer;
     transition: all 0.3s ease;
 }
 
 .map-filter:hover {
-    background: #352D28;
-    color: #F4C6AD;
+    background: #143326;
+    color: #F3EBDD;
 }
 
 .map-filter.active {
-    background: #F4C6AD;
-    color: #14110F;
+    background: #F3EBDD;
+    color: #1B4332;
     font-weight: bold;
 }
 
@@ -848,7 +848,7 @@ body {
     height: 600px;
     border-radius: 15px;
     overflow: hidden;
-    border: 1px solid #352D28;
+    border: 1px solid #143326;
 }
 
 @media (max-width: 768px) {
@@ -885,11 +885,11 @@ body {
 
     background: transparent;
 
-    border: 1px solid #B3A59A;
+    border: 1px solid #536458;
 
     border-radius: 25px;
 
-    color: #FAEBD7;
+    color: #F3EBDD;
 
     cursor: pointer;
 
@@ -897,11 +897,11 @@ body {
 }
 
 .view-on-map:hover {
-    background: #352D28;
+    background: #143326;
 
-    border-color: #F4C6AD;
+    border-color: #F3EBDD;
 
-    color: #F4C6AD;
+    color: #F3EBDD;
 }
 /* ================= MY TRIP SECTION ================= */
 
@@ -1223,15 +1223,15 @@ body {
 
 /* Destination popup */
 .leaflet-popup-content-wrapper {
-    background: #0F3F49 !important;
-    color: #ECE0DF !important;
-    border: 2px solid #7F0508;
+    background: #1B4332 !important;
+    color: #F3EBDD !important;
+    border: 2px solid #8A2BE2;
     border-radius: 12px;
     box-shadow: 0 5px 18px rgba(0, 0, 0, 0.3);
 }
 
 .leaflet-popup-content {
-    color: #ECE0DF !important;
+    color: #F3EBDD !important;
     font-size: 14px;
     line-height: 1.7;
 }
@@ -1239,13 +1239,13 @@ body {
 .leaflet-popup-content h3,
 .leaflet-popup-content p,
 .leaflet-popup-content strong {
-    color: #ECE0DF !important;
+    color: #F3EBDD !important;
 }
 
 .leaflet-popup-content a {
     display: inline-block;
-    background: #7F0508;
-    color: #ECE0DF !important;
+    background: #8A2BE2;
+    color: #F3EBDD !important;
     padding: 9px 14px;
     border-radius: 6px;
     text-decoration: none;
@@ -1253,19 +1253,19 @@ body {
 }
 
 .leaflet-popup-content a:hover {
-    background: #ECE0DF;
-    color: #0F3F49 !important;
+    background: #F3EBDD;
+    color: #1B4332 !important;
 }
 
 .leaflet-popup-tip {
-    background: #0F3F49 !important;
+    background: #1B4332 !important;
 }
 
 /* Route instructions panel */
 .leaflet-routing-container {
-    background: #0F3F49 !important;
-    color: #ECE0DF !important;
-    border: 2px solid #7F0508 !important;
+    background: #1B4332 !important;
+    color: #F3EBDD !important;
+    border: 2px solid #8A2BE2 !important;
     border-radius: 12px;
     box-shadow: 0 5px 18px rgba(0, 0, 0, 0.3);
 }
@@ -1275,20 +1275,20 @@ body {
 .leaflet-routing-container h3,
 .leaflet-routing-container td,
 .leaflet-routing-container th {
-    color: #ECE0DF !important;
+    color: #F3EBDD !important;
 }
 
 .leaflet-routing-alt {
-    background: #0F3F49 !important;
-    color: #ECE0DF !important;
+    background: #1B4332 !important;
+    color: #F3EBDD !important;
 }
 
 .leaflet-routing-alt tr:hover {
-    background: #164F59 !important;
+    background: #143326 !important;
 }
 
 .leaflet-routing-alt table {
-    border-color: #54777B !important;
+    border-color: #52705D !important;
 }
 
 /* Route instruction links */
@@ -1298,9 +1298,9 @@ body {
 
 /* Map controls */
 .leaflet-control-zoom a {
-    background: #0F3F49 !important;
-    color: #ECE0DF !important;
-    border-color: #54777B !important;
+    background: #1B4332 !important;
+    color: #F3EBDD !important;
+    border-color: #52705D !important;
 }
 /* Small elegant Home button */
 
@@ -1322,10 +1322,10 @@ body {
     gap: 7px;
 
     padding: 8px 13px;
-    background: #7F0508;
-    color: #ECE0DF;
+    background: #8A2BE2;
+    color: #F3EBDD;
 
-    border: 1px solid #ECE0DF;
+    border: 1px solid #F3EBDD;
     border-radius: 5px;
 
     font-size: 13px;
@@ -1334,8 +1334,8 @@ body {
 }
 
 .back-home-btn:hover {
-    background: #ECE0DF;
-    color: #0F3F49;
+    background: #F3EBDD;
+    color: #1B4332;
 }
 
 /* =========================================
@@ -1354,8 +1354,8 @@ body {
     padding: 22px;
     margin-top: 20px;
 
-    background: #164F59;
-    border: 1px solid #54777B;
+    background: #143326;
+    border: 1px solid #52705D;
     border-radius: 18px;
 
     scroll-behavior: smooth;
@@ -1380,8 +1380,8 @@ body {
 .user-message {
     align-self: flex-end;
 
-    background: #7F0508;
-    color: #ECE0DF;
+    background: #8A2BE2;
+    color: #F3EBDD;
 
     border: 1px solid #9B292B;
     border-bottom-right-radius: 4px;
@@ -1392,10 +1392,10 @@ body {
 .bot-message {
     align-self: flex-start;
 
-    background: #ECE0DF;
-    color: #0F3F49;
+    background: #F3EBDD;
+    color: #1B4332;
 
-    border: 1px solid #D8C8C7;
+    border: 1px solid #E4D8C3;
     border-bottom-left-radius: 4px;
 }
 
@@ -1404,7 +1404,7 @@ body {
 .bot-message h1,
 .bot-message h2,
 .bot-message h3 {
-    color: #0F3F49;
+    color: #1B4332;
     line-height: 1.35;
     font-weight: 800;
     margin: 18px 0 10px;
@@ -1431,7 +1431,7 @@ body {
 /* Important words */
 
 .bot-message strong {
-    color: #7F0508;
+    color: #8A2BE2;
     font-weight: 800;
 }
 
@@ -1449,7 +1449,7 @@ body {
 }
 
 .bot-message li::marker {
-    color: #7F0508;
+    color: #8A2BE2;
     font-weight: bold;
 }
 
@@ -1466,12 +1466,12 @@ body {
 }
 
 .chat-messages::-webkit-scrollbar-thumb {
-    background: #54777B;
+    background: #52705D;
     border-radius: 10px;
 }
 
 .chat-messages::-webkit-scrollbar-track {
-    background: #164F59;
+    background: #143326;
 }
 
 /* Mobile responsive */
@@ -1511,14 +1511,14 @@ body {
 }
 
 .journey-panel-heading span {
-    color: #7F0508;
+    color: #8A2BE2;
     font-size: 12px;
     font-weight: 800;
     letter-spacing: 2px;
 }
 
 .journey-panel-heading h3 {
-    color: #164F59;
+    color: #143326;
     margin: 10px 0 6px;
 }
 
@@ -1553,7 +1553,7 @@ body {
     padding: 14px 20px;
     border: none;
     border-radius: 9px;
-    background: #164F59;
+    background: #143326;
     color: white;
     font-weight: 700;
     cursor: pointer;
@@ -1571,7 +1571,7 @@ body {
 
 #journey-loading {
     margin-top: 16px;
-    color: #164F59;
+    color: #143326;
 }
 
 #journey-results {
@@ -1587,14 +1587,14 @@ body {
 }
 
 .journey-result-card h4 {
-    color: #164F59;
+    color: #143326;
     margin-top: 0;
 }
 
 .journey-leg {
     padding: 12px;
     margin-top: 10px;
-    border-left: 4px solid #164F59;
+    border-left: 4px solid #143326;
     background: #f7f8f6;
     border-radius: 5px;
 }
@@ -1620,7 +1620,7 @@ body {
 }
 
 .saved-journey-list h4 {
-    color: #164F59;
+    color: #143326;
     margin-bottom: 5px;
 }
 
@@ -1647,7 +1647,7 @@ body {
     min-width: 30px;
     height: 30px;
     border-radius: 50%;
-    background: #164F59;
+    background: #143326;
     color: white;
     font-weight: bold;
 }
@@ -1664,114 +1664,114 @@ body {
 
 #journey-results {
     margin-top: 18px;
-    color: #164F59;
+    color: #143326;
 }
 
 /* RESTORE SANCHARA DARK TEAL THEME - JOURNEY PLANNER ONLY */
 
 .my-trip-section {
-    background: #0F3F49 !important;
-    border: 1px solid #54777B !important;
-    color: #ECE0DF !important;
+    background: #1B4332 !important;
+    border: 1px solid #52705D !important;
+    color: #F3EBDD !important;
 }
 
 .my-trip-header h2,
 .my-trip-header p {
-    color: #ECE0DF !important;
+    color: #F3EBDD !important;
 }
 
 .trip-count {
-    background: #164F59 !important;
-    color: #ECE0DF !important;
+    background: #143326 !important;
+    color: #F3EBDD !important;
 }
 
 .trip-destination-card {
-    background: #164F59 !important;
-    border-color: #54777B !important;
+    background: #143326 !important;
+    border-color: #52705D !important;
 }
 
 .trip-destination-info h3,
 .trip-destination-info p {
-    color: #ECE0DF !important;
+    color: #F3EBDD !important;
 }
 
 .trip-destination-icon {
-    background: #0F3F49 !important;
-    color: #ECE0DF !important;
+    background: #1B4332 !important;
+    color: #F3EBDD !important;
 }
 
 .unified-journey-panel {
-    background: #164F59 !important;
-    border-color: #54777B !important;
+    background: #143326 !important;
+    border-color: #52705D !important;
 }
 
 .journey-panel-heading h3,
 .journey-panel-heading p,
 .journey-search-fields label,
 .saved-journey-list h4 {
-    color: #ECE0DF !important;
+    color: #F3EBDD !important;
 }
 
 .journey-search-fields input {
-    background: #0F3F49 !important;
-    color: #ECE0DF !important;
-    border-color: #54777B !important;
+    background: #1B4332 !important;
+    color: #F3EBDD !important;
+    border-color: #52705D !important;
 }
 
 .journey-search-fields input::placeholder {
-    color: #C5B9B8 !important;
+    color: #536458 !important;
 }
 
 .journey-result-card {
-    background: #0F3F49 !important;
-    border-color: #54777B !important;
+    background: #1B4332 !important;
+    border-color: #52705D !important;
 }
 
 .journey-result-card h4,
 #journey-results {
-    color: #ECE0DF !important;
+    color: #F3EBDD !important;
 }
 
 .journey-leg {
-    background: #164F59 !important;
-    border-left-color: #7F0508 !important;
-    color: #ECE0DF !important;
+    background: #143326 !important;
+    border-left-color: #8A2BE2 !important;
+    color: #F3EBDD !important;
 }
 
 .journey-stop-item {
-    background: #164F59 !important;
-    border-color: #54777B !important;
-    color: #ECE0DF !important;
+    background: #143326 !important;
+    border-color: #52705D !important;
+    color: #F3EBDD !important;
 }
 
 .journey-stop-item strong,
 .journey-stop-item small,
 #journey-destination-count {
-    color: #ECE0DF !important;
+    color: #F3EBDD !important;
 }
 
 .journey-stop-number {
-    background: #7F0508 !important;
-    color: #ECE0DF !important;
+    background: #8A2BE2 !important;
+    color: #F3EBDD !important;
 }
 
 /* ==========================================
-   MY TRIP — FRIEND'S DESIGN
+   MY TRIP â€” FRIEND'S DESIGN
    ONLY THIS SECTION IS AFFECTED
 ========================================== */
 
 #my-trip {
-    background: #0F3F49;
-    border: 1px solid #54777B;
+    background: #1B4332;
+    border: 1px solid #52705D;
     border-radius: 24px;
     padding: 32px;
-    color: #ECE0DF;
+    color: #F3EBDD;
 }
 
 /* Inner journey panel */
 #my-trip .unified-journey-panel {
-    background: linear-gradient(145deg, #164F59, #1B626B);
-    border: 1px solid #54777B;
+    background: linear-gradient(145deg, #143326, #1B626B);
+    border: 1px solid #52705D;
     border-radius: 20px;
     padding: 28px;
     margin: 0;
@@ -1786,14 +1786,14 @@ body {
 }
 
 #my-trip .journey-panel-heading h3 {
-    color: #ECE0DF;
+    color: #F3EBDD;
     font-size: 24px;
     font-family: var(--font-sans);
     font-weight: 600;
 }
 
 #my-trip .journey-panel-heading p {
-    color: #D8C8C7;
+    color: #E4D8C3;
     font-size: 14px;
 }
 
@@ -1807,29 +1807,29 @@ body {
 }
 
 #my-trip .journey-search-fields label {
-    color: #ECE0DF;
+    color: #F3EBDD;
     font-size: 14px;
     font-weight: 600;
 }
 
 #my-trip .journey-search-fields input {
     width: 100%;
-    background: #0F3F49;
-    color: #ECE0DF;
-    border: 1px solid #54777B;
+    background: #1B4332;
+    color: #F3EBDD;
+    border: 1px solid #52705D;
     border-radius: 10px;
     padding: 13px 15px;
 }
 
 #my-trip .journey-search-fields input::placeholder {
-    color: #C5B9B8;
+    color: #536458;
 }
 
 /* Build journey button */
 #my-trip #find-journey-btn {
     background: transparent;
-    color: #ECE0DF;
-    border: 1px solid #D8C8C7;
+    color: #F3EBDD;
+    border: 1px solid #E4D8C3;
     border-radius: 10px;
     padding: 14px 22px;
     font-weight: 700;
@@ -1837,8 +1837,8 @@ body {
 }
 
 #my-trip #find-journey-btn:hover {
-    background: #ECE0DF;
-    color: #0F3F49;
+    background: #F3EBDD;
+    color: #1B4332;
 }
 
 /* Saved destinations */
@@ -1847,19 +1847,19 @@ body {
 }
 
 #my-trip .saved-journey-list h4 {
-    color: #ECE0DF;
+    color: #F3EBDD;
     font-size: 16px;
 }
 
 #my-trip #journey-destination-count {
-    color: #D8C8C7;
+    color: #E4D8C3;
     font-size: 13px;
 }
 
 /* Individual destination row */
 #my-trip .journey-stop-item {
     background: transparent;
-    border: 1px solid #54777B;
+    border: 1px solid #52705D;
     border-radius: 12px;
     padding: 16px;
     margin: 10px 0;
@@ -1867,23 +1867,23 @@ body {
 }
 
 #my-trip .journey-stop-item:hover {
-    background: #164F59;
-    border-color: #ECE0DF;
+    background: #143326;
+    border-color: #F3EBDD;
 }
 
 #my-trip .journey-stop-item strong {
-    color: #ECE0DF;
+    color: #F3EBDD;
     font-size: 15px;
 }
 
 #my-trip .journey-stop-item small {
-    color: #D8C8C7;
+    color: #E4D8C3;
 }
 
 /* Number circles */
 #my-trip .journey-stop-number {
-    background: #7F0508;
-    color: #ECE0DF;
+    background: #8A2BE2;
+    color: #F3EBDD;
     min-width: 30px;
     height: 30px;
     border: 1px solid #B44A4C;
@@ -1891,51 +1891,51 @@ body {
 
 /* Route results */
 #my-trip #journey-results {
-    color: #ECE0DF;
+    color: #F3EBDD;
     margin-top: 24px;
 }
 
 #my-trip .journey-result-card {
-    background: #164F59;
-    border: 1px solid #54777B;
+    background: #143326;
+    border: 1px solid #52705D;
     border-radius: 15px;
     padding: 20px;
     margin-top: 16px;
 }
 
 #my-trip .journey-result-card h4 {
-    color: #ECE0DF;
+    color: #F3EBDD;
 }
 
 #my-trip .journey-leg {
-    background: #0F3F49;
-    color: #ECE0DF;
-    border-left: 4px solid #7F0508;
+    background: #1B4332;
+    color: #F3EBDD;
+    border-left: 4px solid #8A2BE2;
     border-radius: 8px;
     padding: 15px;
 }
 
 #my-trip .journey-leg p {
-    color: #ECE0DF;
+    color: #F3EBDD;
 }
 
 /* Trip buttons */
 #my-trip .trip-action-button {
-    background: #164F59;
-    color: #ECE0DF;
-    border: 1px solid #54777B;
+    background: #143326;
+    color: #F3EBDD;
+    border: 1px solid #52705D;
     border-radius: 10px;
 }
 
 #my-trip .trip-action-button:hover {
-    background: #ECE0DF;
-    color: #0F3F49;
+    background: #F3EBDD;
+    color: #1B4332;
 }
 
 #my-trip .clear-trip-button {
-    background: #ECE0DF;
-    color: #7F0508;
-    border: 1px solid #D8C8C7;
+    background: #F3EBDD;
+    color: #8A2BE2;
+    border: 1px solid #E4D8C3;
 }
 
 /* Mobile */
@@ -1963,11 +1963,11 @@ body {
 .unified-journey-panel {
     background: linear-gradient(
         145deg,
-        #164F59,
-        #0F3F49
+        #143326,
+        #1B4332
     ) !important;
 
-    border: 1px solid #54777B !important;
+    border: 1px solid #52705D !important;
     border-radius: 22px !important;
     padding: 30px !important;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
@@ -1983,7 +1983,7 @@ body {
 
     background: rgba(255, 255, 255, 0.04) !important;
 
-    border: 1px solid #54777B !important;
+    border: 1px solid #52705D !important;
     border-radius: 14px !important;
 
     transition: all 0.25s ease;
@@ -1991,7 +1991,7 @@ body {
 
 .journey-stop-item:hover {
     background: rgba(255, 255, 255, 0.08) !important;
-    border-color: #ECE0DF !important;
+    border-color: #F3EBDD !important;
     transform: translateY(-2px);
 }
 
@@ -2002,8 +2002,8 @@ body {
     min-width: 34px;
     height: 34px;
 
-    background: #7F0508 !important;
-    color: #ECE0DF !important;
+    background: #8A2BE2 !important;
+    color: #F3EBDD !important;
 
     border: 1px solid #9B292B;
     border-radius: 50%;
@@ -2017,13 +2017,13 @@ body {
 }
 
 .journey-stop-item strong {
-    color: #ECE0DF !important;
+    color: #F3EBDD !important;
     font-size: 15px;
     font-weight: 700;
 }
 
 .journey-stop-item small {
-    color: #C5B9B8 !important;
+    color: #536458 !important;
     font-size: 12px;
 }
 
@@ -2037,7 +2037,7 @@ body {
     background: transparent;
     color: #F1C7C7;
 
-    border: 1px solid #7F0508;
+    border: 1px solid #8A2BE2;
     border-radius: 8px;
 
     font-size: 12px;
@@ -2049,8 +2049,8 @@ body {
 }
 
 .remove-journey-stop:hover {
-    background: #7F0508;
-    color: #ECE0DF;
+    background: #8A2BE2;
+    color: #F3EBDD;
     border-color: #9B292B;
 }
 
@@ -2077,8 +2077,8 @@ body {
    ========================================= */
 
 .journey-result-leg {
-    background: #164F59;
-    border: 1px solid #54777B;
+    background: #143326;
+    border: 1px solid #52705D;
     border-radius: 20px;
     padding: 24px;
     margin: 25px 0;
@@ -2086,8 +2086,8 @@ body {
 }
 
 .journey-route-option {
-    background: #0F3F49 !important;
-    border: 1px solid #54777B !important;
+    background: #1B4332 !important;
+    border: 1px solid #52705D !important;
     border-radius: 18px !important;
     padding: 22px !important;
     margin: 18px 0 !important;
@@ -2096,7 +2096,7 @@ body {
 
 .journey-route-option:hover {
     transform: translateY(-3px);
-    border-color: #ECE0DF !important;
+    border-color: #F3EBDD !important;
 }
 
 .journey-route-option h5 {
